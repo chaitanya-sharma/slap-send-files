@@ -1,0 +1,45 @@
+{
+ "type": "object",
+ "properties": {
+  "working": {
+   "type": "string",
+   "description": "Write this first. The dates used, the number of days between them, and the rule that fits. Short."
+  },
+  "category": {
+   "type": "string",
+   "enum": [
+    "damaged",
+    "wrong_item",
+    "late",
+    "changed_mind",
+    "food_safety",
+    "payment",
+    "bulk",
+    "question",
+    "other"
+   ]
+  },
+  "clause": {
+   "type": "string",
+   "description": "The rule or rules used, for example D1. Empty if none."
+  },
+  "refund": {
+   "type": "number",
+   "description": "Rupees to refund today. 0 if none."
+  },
+  "needs_person": {
+   "type": "boolean"
+  },
+  "reply": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "working",
+  "category",
+  "clause",
+  "refund",
+  "needs_person",
+  "reply"
+ ]
+}

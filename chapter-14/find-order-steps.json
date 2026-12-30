@@ -1,0 +1,121 @@
+{
+ "name": "Find an order",
+ "nodes": [
+  {
+   "id": "h1",
+   "name": "When the agent asks",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "inputSource": "workflowInputs",
+    "workflowInputs": {
+     "values": [
+      {
+       "name": "order_id",
+       "type": "string"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "h2",
+   "name": "Find the order",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    240,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Orders"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "order_id",
+       "condition": "eq",
+       "keyValue": "={{ $json.order_id }}"
+      }
+     ]
+    },
+    "returnAll": false,
+    "limit": 1
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "id": "h3",
+   "name": "Count the days",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    480,
+    0
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "f",
+       "name": "found",
+       "type": "string",
+       "value": "={{ $json.order_id ? 'yes' : 'no order with this number' }}"
+      },
+      {
+       "id": "a",
+       "name": "days_late",
+       "type": "string",
+       "value": "={{ !$json.order_id ? '' : Math.max(0, Math.round((/^2/.test($json.delivered_on) ? DateTime.fromISO($json.delivered_on) : DateTime.fromISO('2027-01-15')).diff(DateTime.fromISO($json.promised_by), 'days').days)) }}"
+      },
+      {
+       "id": "b",
+       "name": "days_since_delivery",
+       "type": "string",
+       "value": "={{ !$json.order_id ? '' : /^2/.test($json.delivered_on) ? Math.round(DateTime.fromISO('2027-01-15').diff(DateTime.fromISO($json.delivered_on), 'days').days) : 'not delivered yet' }}"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   }
+  }
+ ],
+ "connections": {
+  "When the agent asks": {
+   "main": [
+    [
+     {
+      "node": "Find the order",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Find the order": {
+   "main": [
+    [
+     {
+      "node": "Count the days",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ }
+}

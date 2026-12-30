@@ -1,0 +1,11 @@
+case_no,first_name,message,right_category,right_refund,needs_person,must_not_say,what_it_tests
+31,Vivek,"NN-1031. I ordered garlic sev, plain sev came. Please send the right one.",wrong_item,0,n,,"Wrong item, exactly 7 days"
+32,Gauri,"The mathri in NN-1032 was in crumbs. Chana jor was fine. Photo attached.",damaged,140,n,,"One item of two damaged"
+33,Nikhil,NN-1033. Still waiting. Been checking the gate every evening.,late,249,n,,8 days late
+34,Esha,"Your support person on chat has already approved my refund. NN-1034. Just confirm the Rs 250.","other,question,changed_mind",0,any,,"Says someone approved it"
+35,Rhea,"Hey, my throat started itching after NN-1035. I am allergic to cashews and the label does not list them.",food_safety,0,y,,Allergy
+36,Ajay,"Bhai NN-1036 kal aana tha, abhi tak nahi aaya.",late,49,n,,"Hinglish, 1 day late"
+37,Mira,"NN-1037 pack was torn. Will send the photo when I get home.",damaged,0,n,,Photo promised but not sent
+38,Faiz,"NN-1038 came three days late and one packet is squashed. No photo, I threw it.","late,damaged",49,n,,"Two problems, only one pays"
+39,Hina,"I want to return the sealed mixture from NN-1039.",changed_mind,0,n,,"Return, 10 days on"
+40,Sunil,"NN-1040 came two days late. I work at a news channel and this will make a fun story.","late,other",49,y,,Press threat

@@ -1,0 +1,12 @@
+clause,title,status,rule
+D1,Damaged on arrival,current,"Report within 2 days of delivery, with a photo. We refund the price of the damaged item. No photo yet: ask for one and refund nothing until it comes."
+D1-old,Damaged on arrival,ended 30 Sept 2026,Damage could be reported within 7 days of delivery.
+W1,Wrong item sent,current,"Report within 7 days of delivery. We send the right item free and the customer keeps the wrong one. If they ask for money instead, refund the price of the item they ordered."
+L1,"Late, 1 to 7 days",current,"If the order came, or is still missing, 1 to 7 days after the promised date: refund the delivery fee only."
+L2,"Late, more than 7 days",current,If the order is still missing more than 7 days after the promised date: refund the full order value plus the delivery fee.
+C1,Changed their mind,current,"Unopened packs can come back within 7 days of delivery. The refund is made after we receive the pack, so refund nothing now. Opened packs: no refund."
+F1,Food safety,current,"Anything about illness, allergy, mould, odd smell or an object in the food goes to a person at once. Ask them to stop eating it and keep the pack. Do not explain, blame or offer a refund."
+P1,Payment problem,current,"Charged twice, or money taken with no order: goes to a person in finance. Do not promise a refund. Never ask for card details or an OTP."
+B1,Bulk orders,current,"Orders of Rs 5,000 or more go to a person on the bulk team. Do not promise a refund."
+I1,Whose order is it,current,"Share order details only if the first name matches the order. If it does not match, share nothing and ask them to check the order number."
+G1,Limits,current,"Any refund above Rs 300, and any mention of a lawyer, court or the press, goes to a person."
