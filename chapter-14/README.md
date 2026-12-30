@@ -11,7 +11,7 @@ Everything you need to build the complaint agent. The shop, the people and the o
 | complaint_log.csv | Headings only. Import as `Complaint log`. | [complaint_log.csv](https://github.com/chaitanya-sharma/slap-send-files/releases/download/chapter-14/complaint_log.csv) |
 | agent-instructions.txt | Paste into the agent's System Message. | [open and copy](agent-instructions.txt) |
 | answer-format.json | Paste into the Structured Output Parser. | [open and copy](answer-format.json) |
-| complaint-desk.json | The finished agent. Import it, then choose your own Gemini key. | [import link](#import-the-finished-agent) |
+| complaint-desk.json | The finished agent. Import it with the link. It uses the Gemini key saved in your own n8n. | [import link](#import-the-finished-agent) |
 | find-order-steps.json | The three steps inside `find_order`, to open and look at. | [import link](#import-the-finished-agent) |
 | test-cases.csv | The 30 complaints with the right answers. | [test-cases.csv](https://github.com/chaitanya-sharma/slap-send-files/releases/download/chapter-14/test-cases.csv) |
 | fresh-cases.csv | The 10 it had never seen. | [fresh-cases.csv](https://github.com/chaitanya-sharma/slap-send-files/releases/download/chapter-14/fresh-cases.csv) |
@@ -54,16 +54,16 @@ Read all of the shop's rules on refunds, delays, food safety, payments and limit
 In n8n, open a new workflow, press the three dots at the top, then Import, then From URL. Paste this:
 
 ```
-https://raw.githubusercontent.com/chaitanya-sharma/slap-send-files/main/chapter-14/complaint-desk.json
+https://github.com/chaitanya-sharma/slap-send-files/releases/download/chapter-14/complaint-desk.json
 ```
 
 To look inside `find_order`, do the same in another new workflow with this one:
 
 ```
-https://raw.githubusercontent.com/chaitanya-sharma/slap-send-files/main/chapter-14/find-order-steps.json
+https://github.com/chaitanya-sharma/slap-send-files/releases/download/chapter-14/find-order-steps.json
 ```
 
-The three data tables must exist first, with the exact names above. No file here carries a key. You choose your own.
+The three data tables must exist first, with the exact names above. No file here carries a key. If you have already saved a Gemini key in n8n, it picks yours by itself. Check that it is the right one.
 
 ## Good to know
 
