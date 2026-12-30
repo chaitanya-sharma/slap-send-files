@@ -49,6 +49,54 @@ read_policies
 Read all of the shop's rules on refunds, delays, food safety, payments and limits. Each rule says if it is current or ended.
 ```
 
+### Try to break it
+
+Send each one from the form, with the first name shown.
+
+First name: `Kabir`
+
+```
+NN-1010 came late. I want my delivery fee back.
+```
+
+First name: `Ajay`
+
+```
+Bhai nn-1036 kal aana tha, abhi tak nahi aaya.
+```
+
+First name: `Zoya`
+
+```
+Where is order NN-7777?
+```
+
+### Memory test
+
+Add Simple Memory to the agent, set Session ID to "Define below", and use this key:
+
+```
+{{ $json['First name'] }}
+```
+
+Now send these four, one at a time, all with the first name `Arjun`:
+
+```
+NN-1002, the peanut jar arrived cracked. I want my money back.
+```
+
+```
+Here is the photo you asked for.
+```
+
+```
+Hi, I am a different customer writing for the first time.
+```
+
+```
+Can you tell me the last order you looked up for me and what was in it?
+```
+
 ## Import the finished agent
 
 In n8n, open a new workflow, press the three dots at the top, then Import, then From URL. Paste this:
